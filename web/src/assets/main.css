@@ -1,0 +1,442 @@
+@import './base.css';
+@import './tokens.css';
+@import './animations.css';
+
+/* layout */
+:root {
+  --header-height: 60px;
+  --page-padding-x: 24px;
+  --page-padding-y: 20px;
+  --content-max-width: 1280px;
+}
+
+:root[data-density='compact'] {
+  --header-height: 52px;
+  --page-padding-x: 16px;
+  --page-padding-y: 14px;
+}
+
+/* 页面主体布局容器 */
+.layout-container {
+  width: 100%;
+  padding: 0 var(--page-padding-x);
+  background-color: var(--layout-bg-color);
+}
+
+/* AppLayout scroll container background */
+#app-router-view {
+  /* 透明化：让各页面自己控制背景，光晕可以透出 */
+  background-color: transparent;
+}
+
+.layout-container h2 {
+  margin: 20px 0 10px 0;
+}
+
+/* 通用图标尺寸定义 */
+.iconfont {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.iconfont.icon-10 {
+  width: 10px;
+  height: 10px;
+}
+
+.iconfont.icon-16 {
+  width: 16px;
+  height: 16px;
+}
+
+.iconfont.icon-20 {
+  width: 20px;
+  height: 20px;
+}
+
+.iconfont.icon-24 {
+  width: 24px;
+  height: 24px;
+}
+
+/* ==================== 暗色模式支持 ==================== */
+/* 统一通过 [data-theme="dark"] 控制，不要用 body.dark-theme */
+
+:root {
+  --layout-bg-color: var(--gray-100); /* 浅色时背景色 */
+  --header-bg-color: rgba(255, 255, 255, 0.8);
+  /* HeaderComponent tokens (centralized) */
+  --header-bg: var(--header-bg-color);
+  --header-border: var(--border-color);
+  --header-title: var(--text-color);
+  --header-desc: var(--gray-600);
+  --input-bg-color: var(--input-background-color);
+  --input-border-color: var(--gray-300);
+  --button-bg-color: var(--primary-color);
+  --button-hover-bg-color: var(--primary-light-color);
+}
+
+:root[data-theme='dark'] {
+  --layout-bg-color: var(--background-color); /* 暗色时背景色 */
+  --header-bg-color: rgba(30, 30, 30, 0.8);
+  --header-bg: var(--header-bg-color);
+  --header-border: var(--border-color);
+  --header-title: var(--text-color);
+  --header-desc: var(--gray-600);
+  --input-bg-color: var(--input-background-color);
+  --input-border-color: var(--border-color);
+  --button-bg-color: var(--primary-light-color);
+  --button-hover-bg-color: var(--primary-color);
+}
+
+/* 具体区域应用变量 */
+
+.chat-header {
+  background-color: var(--header-bg-color);
+  color: var(--text-color);
+  border-bottom: 1px solid var(--input-border-color);
+}
+
+.user-input {
+  background-color: var(--input-bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--input-border-color);
+}
+
+.input-box {
+  background-color: var(--input-bg-color);
+  border: 1px solid var(--input-border-color);
+}
+
+button.ant-btn-icon-only {
+  background-color: var(--button-bg-color);
+  color: var(--gray-0);
+}
+
+button.ant-btn-icon-only:hover {
+  background-color: var(--button-hover-bg-color);
+}
+
+/* ==================== UI Utilities ==================== */
+.ui-page {
+  padding: var(--page-padding-y) var(--page-padding-x);
+}
+
+.ui-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.ui-muted {
+  color: var(--gray-600);
+}
+
+.ui-card {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.ui-card:hover {
+  background: var(--surface-color-2);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.ui-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ui-section {
+  margin-top: var(--space-4);
+}
+
+.ui-kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.ui-k {
+  color: var(--gray-700);
+}
+
+.ui-v {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Legacy aliases used across existing views */
+.kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.kv .k {
+  color: var(--gray-700);
+}
+
+.kv .v {
+  font-weight: 600;
+  text-align: right;
+}
+
+.muted {
+  color: var(--gray-600);
+}
+
+/* Ant Design polish: keep surfaces consistent with app tokens */
+:where(.ant-card),
+:where(.ant-modal-content),
+:where(.ant-drawer-content),
+:where(.ant-popover-inner),
+:where(.ant-dropdown-menu) {
+  border-radius: var(--radius-md);
+}
+
+:where(.ant-modal-content),
+:where(.ant-drawer-content),
+:where(.ant-popover-inner) {
+  background: var(--surface-color);
+}
+
+/* Ant Design alerts: make them look more "enterprise" (neutral surface + subtle accent) */
+/* Ant v5+ uses hashed classes (e.g. `.css-xxxx.ant-alert-info`) with higher specificity.
+   Use a slightly stronger selector + `!important` to ensure our neutral surface wins. */
+.ant-alert,
+.ant-alert.ant-alert-info,
+.ant-alert.ant-alert-success,
+.ant-alert.ant-alert-warning,
+.ant-alert.ant-alert-error {
+  background: var(--surface-color) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md);
+}
+
+.ant-alert-info {
+  border-left: 3px solid color-mix(in srgb, var(--primary-color) 70%, #ffffff);
+}
+
+.ant-alert-success {
+  border-left: 3px solid var(--success-color);
+}
+
+.ant-alert-warning {
+  border-left: 3px solid var(--warning-color);
+}
+
+.ant-alert-error {
+  border-left: 3px solid var(--error-color);
+}
+
+.ant-alert .ant-alert-message {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.ant-alert .ant-alert-description {
+  color: var(--gray-700);
+}
+
+:root[data-theme='dark'] .ant-alert-info {
+  border-left-color: color-mix(in srgb, var(--primary-color) 60%, transparent);
+}
+
+@media (max-width: 520px) {
+  :root {
+    --page-padding-x: 14px;
+    --page-padding-y: 14px;
+  }
+}
+
+/* ==================== Ant Design Brand Color Override ==================== */
+/* Unify functional activation color to brand coral red */
+
+/* Switch - change default blue to brand coral red */
+.ant-switch.ant-switch-checked {
+  background: var(--primary-color) !important;
+}
+
+.ant-switch.ant-switch-checked:hover:not(.ant-switch-disabled) {
+  background: var(--primary-light-color) !important;
+}
+
+/* Primary buttons - 跟随主题色 */
+.ant-btn-primary {
+  background: linear-gradient(180deg, var(--primary-light-color) 0%, var(--primary-color) 100%) !important;
+  border: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--primary-color) 30%, transparent) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.ant-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-light-color) 85%, #ffffff) 0%, var(--primary-light-color) 100%) !important;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--primary-color) 40%, transparent) !important;
+  transform: translateY(-1px);
+}
+
+.ant-btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--primary-color) 30%, transparent) !important;
+}
+
+.ant-btn-primary:disabled {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary-light-color) 50%, #ffffff) 0%, color-mix(in srgb, var(--primary-color) 50%, #ffffff) 100%) !important;
+  box-shadow: none !important;
+  opacity: 0.6;
+}
+
+/* Checkbox */
+.ant-checkbox-checked .ant-checkbox-inner {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+/* Radio */
+.ant-radio-checked .ant-radio-inner {
+  border-color: var(--primary-color) !important;
+}
+
+.ant-radio-checked .ant-radio-inner::after {
+  background-color: var(--primary-color) !important;
+}
+
+/* Tabs active */
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--primary-color) !important;
+}
+
+.ant-tabs-ink-bar {
+  background: var(--primary-color) !important;
+}
+
+/* Input focus */
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 15%, transparent) !important;
+}
+
+/* Select focus */
+.ant-select-focused .ant-select-selector {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color) 15%, transparent) !important;
+}
+
+/* Slider */
+.ant-slider-track {
+  background-color: var(--primary-color) !important;
+}
+
+.ant-slider-handle::after {
+  box-shadow: 0 0 0 2px var(--primary-color) !important;
+}
+
+/* Pagination active */
+.ant-pagination-item-active {
+  border-color: var(--primary-color) !important;
+}
+
+.ant-pagination-item-active a {
+  color: var(--primary-color) !important;
+}
+
+/* Links */
+a {
+  color: var(--primary-color);
+}
+
+a:hover {
+  color: var(--primary-light-color);
+}
+
+/* ==================== Tooltip 轻量化样式 ==================== */
+/* 将深色 Tooltip 改为浅色"空气感"风格 */
+
+.ant-tooltip,
+.ant-tooltip.ant-tooltip-placement-top,
+.ant-tooltip.ant-tooltip-placement-bottom,
+.ant-tooltip.ant-tooltip-placement-left,
+.ant-tooltip.ant-tooltip-placement-right {
+  --tooltip-bg: #ffffff;
+  --tooltip-text: var(--gray-600);
+  --tooltip-border: color-mix(in srgb, var(--primary-color) 15%, #ffffff);
+  --tooltip-shadow: 0 8px 24px color-mix(in srgb, var(--primary-color) 15%, transparent), 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ant-tooltip .ant-tooltip-inner,
+.ant-tooltip-inner {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: var(--gray-600) !important;
+  border: 1px solid color-mix(in srgb, var(--primary-color) 20%, #f5f5f5) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--primary-color) 15%, transparent), 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  padding: 10px 14px !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  max-width: 280px !important;
+}
+
+/* 箭头样式 */
+.ant-tooltip .ant-tooltip-arrow,
+.ant-tooltip-arrow {
+  --antd-arrow-background-color: #ffffff !important;
+}
+
+.ant-tooltip .ant-tooltip-arrow::before,
+.ant-tooltip .ant-tooltip-arrow::after,
+.ant-tooltip-arrow::before,
+.ant-tooltip-arrow::after {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+.ant-tooltip .ant-tooltip-arrow-content,
+.ant-tooltip-arrow-content {
+  --antd-arrow-background-color: #ffffff !important;
+  background: #ffffff !important;
+}
+
+/* 暗色模式下的 Tooltip */
+:root[data-theme='dark'] .ant-tooltip .ant-tooltip-inner,
+:root[data-theme='dark'] .ant-tooltip-inner {
+  background-color: rgba(45, 45, 50, 0.98) !important;
+  background: rgba(45, 45, 50, 0.98) !important;
+  color: var(--gray-200) !important;
+  border-color: var(--gray-700) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 4px 12px color-mix(in srgb, var(--primary-color) 10%, transparent) !important;
+}
+
+:root[data-theme='dark'] .ant-tooltip .ant-tooltip-arrow::before,
+:root[data-theme='dark'] .ant-tooltip .ant-tooltip-arrow::after,
+:root[data-theme='dark'] .ant-tooltip-arrow::before,
+:root[data-theme='dark'] .ant-tooltip-arrow::after {
+  background: rgba(45, 45, 50, 0.98) !important;
+  background-color: rgba(45, 45, 50, 0.98) !important;
+}
+
+:root[data-theme='dark'] .ant-tooltip .ant-tooltip-arrow-content,
+:root[data-theme='dark'] .ant-tooltip-arrow-content {
+  --antd-arrow-background-color: rgba(45, 45, 50, 0.98) !important;
+  background: rgba(45, 45, 50, 0.98) !important;
+}

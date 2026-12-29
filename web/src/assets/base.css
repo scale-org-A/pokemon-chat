@@ -1,0 +1,202 @@
+/* === Rotom-Dex OS Theme === */
+:root {
+  /* --- Core Palette (Pokedex Style) --- */
+  --pokedex-red: #FF7D00;       /* Primary Action / Shell - 暖橙色 */
+  --pokedex-dark: #2b2b2b;      /* Hardware / Sidebar (Dark Mode) */
+  --pokedex-screen: #f4f6f9;    /* Screen Background */
+  --holo-blue: #e0f7fa;         /* Holographic Accent */
+  --holo-accent: var(--pokedex-red); /* Active State - now warm! */
+  --tech-dark-blue: #1a237e;    /* Deep Tech Blue */
+  
+  /* --- Base Scheme --- */
+  color-scheme: light;
+  accent-color: var(--pokedex-red);
+  
+  --background-color: var(--pokedex-screen);
+  --text-color: #2c3e50;
+  --subtext-color: #546e7a;
+  --border-color: rgba(0,0,0,0.1);
+  --input-background-color: rgba(255,255,255,0.8);
+
+  /* --- Primary Colors (Mapped to Rotom) --- */
+  --primary-color: var(--pokedex-red);
+  --primary-light-color: #ff8a88;
+  --error-color: #d32f2f;
+  --success-color: #388e3c;
+  --warning-color: #fbc02d;
+
+  /* --- Semantic Colors --- */
+  --danger-500: #d32f2f;
+  --danger-600: #b71c1c;
+
+  /* --- Surfaces & Interaction --- */
+  --surface-color: #ffffff;
+  --surface-color-2: #f8f9fa;
+  
+  /* Sidebar: Light in Light Mode */
+  --bg-sider: #f9f9f9; 
+  
+  --hover-bg: rgba(0, 0, 0, 0.05);
+  --min-width: 360px;
+
+  /* --- UI Dimensions & Effects --- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px; /* Rotom is round & friendly */
+  --radius-lg: 24px;
+  
+  --shadow-xs: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.12);
+  
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+
+  --focus-ring: 0 0 0 3px rgba(255, 125, 0, 0.25);
+
+  /* --- Spacing --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* --- Typography --- */
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
+  --font-family-mono: 'Menlo', 'Monaco', 'Consolas', 'Courier New', monospace;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-md: 15px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+
+  --line-height-tight: 1.25;
+  --line-height-base: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* --- Animation & Transitions --- */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Z-Index Layers --- */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-toast: 800;
+
+  /* --- Component Specific --- */
+  --input-height-sm: 32px;
+  --input-height-base: 40px;
+  --input-height-lg: 48px;
+
+  --button-height-sm: 28px;
+  --button-height-base: 36px;
+  --button-height-lg: 44px;
+
+  /* --- Legacy Compatibility --- */
+  --main-color: var(--primary-color);
+  --main-700: #cc6400;
+  --main-600: #e67300;
+  --main-500: var(--primary-color);
+  --main-400: #FFA940;
+  --main-300: #FFD591;
+  --main-10: rgba(255, 125, 0, 0.1);
+  --main-5: rgba(255, 125, 0, 0.05);
+
+  --main-light-2: #e0e0e0;
+  --main-light-3: #eeeeee;
+  --main-light-4: #f5f5f5;
+  --main-light-5: #fafafa;
+  --main-light-6: #ffffff;
+  --main-light-7: var(--pokedex-screen);
+
+  /* --- Grays --- */
+  --gray-0: #ffffff;
+  --gray-10: #f8f9fa;
+  --gray-50: #f1f3f4;
+  --gray-100: #e8eaed;
+  --gray-200: #dadce0;
+  --gray-300: #bdc1c6;
+  --gray-400: #9aa0a6;
+  --gray-500: #80868b;
+  --gray-600: #5f6368;
+  --gray-700: #3c4043;
+  --gray-800: #202124;
+  --gray-900: #171717;
+  --gray-1000: #000000;
+
+  /* --- Chat Specific --- */
+  --chat-background-color: transparent;
+  --chat-user-bubble-bg: var(--pokedex-red);
+  --chat-user-bubble-text: #ffffff;
+  --chat-assistant-text: var(--text-color);
+  --chat-muted-text: var(--subtext-color);
+}
+
+/* === Dark Mode (Stealth Mode) === */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Dark Tech Aesthetic */
+  --pokedex-red: #FFA940;
+  --background-color: #121212;
+  --surface-color: #1e1e1e;
+  --surface-color-2: #2c2c2c;
+  
+  --bg-sider: #000000; /* Deep black for hardware in dark mode */
+  
+  --text-color: #e0e0e0;
+  --subtext-color: #a0a0a0;
+  --border-color: #333;
+  --input-background-color: #1e1e1e;
+
+  /* Muted Grays for Dark Mode */
+  --gray-0: #121212;
+  --gray-10: #1a1a1a;
+  --gray-50: #222;
+  --gray-100: #2c2c2c;
+  --gray-200: #3a3a3a;
+  --gray-300: #4a4a4a;
+  --gray-400: #666;
+  --gray-500: #888;
+  --gray-600: #aaa;
+  --gray-700: #ccc;
+  --gray-800: #ddd;
+  --gray-900: #eee;
+  --gray-1000: #ffffff;
+
+  --chat-user-bubble-bg: var(--pokedex-red);
+  --chat-user-bubble-text: #000; /* Contrast on bright red */
+  
+  --shadow-xs: 0 2px 4px rgba(0,0,0,0.5);
+  --shadow-sm: 0 4px 12px rgba(0,0,0,0.6);
+  
+  --glass-bg: rgba(30, 30, 30, 0.7);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* === Global Background === */
+html, body {
+  background-color: var(--background-color);
+}

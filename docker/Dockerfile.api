@@ -1,0 +1,52 @@
+FROM python:3.11-slim AS builder
+
+WORKDIR /wheels
+
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1
+
+# Build wheels once (keeps runtime image smaller and avoids shipping build toolchain).
+# NOTE: some networks block plain HTTP apt mirrors; switch to HTTPS.
+RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends build-essential gcc g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt /tmp/requirements.txt
+
+RUN python -m pip install --upgrade pip \
+    && python -m pip wheel --wheel-dir /wheels -r /tmp/requirements.txt
+
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONUTF8=1
+
+# Runtime libraries needed by some wheels (e.g., xgboost OpenMP).
+RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /wheels /wheels
+RUN python -m pip install --no-cache-dir /wheels/* \
+    && rm -rf /wheels
+
+COPY . /app
+
+# Drop root privileges.
+# Note: `resources/` is excluded from the Docker build context (see .dockerignore).
+# When we bind-mount `/app/resources/save`, Docker creates missing parent dirs as root.
+# Pre-create `/app/resources/*` so appuser can write cache/memory files at runtime.
+RUN useradd -m appuser \
+    && mkdir -p /app/resources /app/resources/cache /app/resources/data /app/resources/save \
+    && chown -R appuser:appuser /app
+USER appuser
+
+EXPOSE 5050
+
+CMD ["python", "-m", "uvicorn", "server.main:app", "--host", "0.0.0.0", "--port", "5050"]

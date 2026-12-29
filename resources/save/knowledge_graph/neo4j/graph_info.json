@@ -1,0 +1,18 @@
+{
+  "graph_name": "neo4j",
+  "entity_count": 2147,
+  "relationship_count": 17681,
+  "triples_count": 17681,
+  "labels": [
+    "Town",
+    "Pokémon",
+    "Person",
+    "identity",
+    "Region",
+    "__PokemonChatBootstrap"
+  ],
+  "status": "open",
+  "embed_model_name": null,
+  "unindexed_node_count": 0,
+  "last_updated": "2026-02-01T13:55:39.673831"
+}

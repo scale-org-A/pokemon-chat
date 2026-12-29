@@ -1,0 +1,75 @@
+# IDE
+.idea/
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pkl
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage/
+
+# Env
+.env
+# Ignore all variant env files by default (may contain secrets)
+.env.*
+src/.env
+# ...but keep safe templates/examples tracked
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Docker volumes & database
+docker/volumes/
+resources/cache/
+resources/models/
+
+# Runtime config (may contain secrets)
+resources/save/config/base.yaml
+resources/save/config/provider_secrets.json
+resources/save/config/ui_config.json
+
+# User uploaded data (knowledge base files)
+resources/save/data/
+
+# SQLite and DB files
+*.sqlite3
+*.sqlite
+*.db
+
+# Temporary / backup files
+*.bak
+*.tmp
+server/saves/
+*.db
+configs/settings.py
+
+
+# Jupyter Notebook checkpoint
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Python virtual envs
+venv/
+ENV/
+.venv/
+
+# Node
+node_modules/
+web/node_modules/
+web/dist/
+web/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
